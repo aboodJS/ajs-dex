@@ -19,7 +19,10 @@ function switchState() {
       <a href="">
         <RouterLink to="/">Home</RouterLink>
       </a>
-      <a href="https://github.com/aboodJS/ajs-dex" target="_blank"> About </a>
+      <a href="">
+        <RouterLink to="/team-builder">Team Builder</RouterLink>
+      </a>
+      <a href="https://github.com/aboodJS/ajs-dex" target="_blank"> Source Code </a>
     </section>
   </aside>
 </template>
@@ -73,7 +76,10 @@ h1 {
   border-radius: 10px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .menu-btn:hover {
@@ -92,7 +98,10 @@ a {
   font-weight: 600;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 a:hover {
