@@ -5,14 +5,50 @@ import SideBar from "@/components/SideBar.vue";
 <template>
   <main>
     <SideBar></SideBar>
-    <h1 id="sign">work in progress!</h1>
+    <div id="sign">
+      <h1>ajs-dex</h1>
+      <p>Team Builder</p>
+    </div>
+
+    <section id="team-slots">
+      <div>+</div>
+      <div>+</div>
+      <div>+</div>
+      <div>+</div>
+      <div>+</div>
+      <div>+</div>
+    </section>
   </main>
 </template>
 
 <style>
 #sign {
-  align-self: center;
   justify-self: center;
+  text-align: center;
+  height: fit-content;
+}
+
+#team-slots {
+  justify-content: center;
+  justify-self: center;
+  align-self: flex-start;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  max-height: 33vh;
+  max-width: 95vw;
+  gap: 16px;
+}
+
+#team-slots > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-width: 2px;
+  border: 1px solid #f5f5f5;
+  border-radius: 10%;
+  height: 200px;
+  width: 170px;
 }
 
 main {
