@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SideBar from "@/components/SideBar.vue";
+import TeamMemberBox from "@/components/TeamMemberBox.vue";
 </script>
 
 <template>
@@ -11,12 +12,12 @@ import SideBar from "@/components/SideBar.vue";
     </div>
 
     <section id="team-slots">
-      <div>+</div>
-      <div>+</div>
-      <div>+</div>
-      <div>+</div>
-      <div>+</div>
-      <div>+</div>
+      <TeamMemberBox></TeamMemberBox>
+      <TeamMemberBox></TeamMemberBox>
+      <TeamMemberBox></TeamMemberBox>
+      <TeamMemberBox></TeamMemberBox>
+      <TeamMemberBox></TeamMemberBox>
+      <TeamMemberBox></TeamMemberBox>
     </section>
   </main>
 </template>
@@ -38,17 +39,6 @@ import SideBar from "@/components/SideBar.vue";
   max-height: 33vh;
   max-width: 95vw;
   gap: 16px;
-}
-
-#team-slots > div {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-width: 2px;
-  border: 1px solid #f5f5f5;
-  border-radius: 10%;
-  height: 200px;
-  width: 170px;
 }
 
 main {
