@@ -1,3 +1,5 @@
+
+
 <template>
   <div id="mainBox">+</div>
 </template>
@@ -15,6 +17,7 @@
 }
 
 #mainBox:hover {
+  cursor: pointer;
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(107, 124, 255, 0.45);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);

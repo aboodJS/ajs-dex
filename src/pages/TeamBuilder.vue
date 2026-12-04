@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import SideBar from "@/components/SideBar.vue";
 import TeamMemberBox from "@/components/TeamMemberBox.vue";
+
+function boxSelect(elem) {
+  elem.classList.add("selected")
+}
+
 </script>
 
 <template>
