@@ -1,11 +1,26 @@
+<script lang="ts" setup>
+const props = defineProps(["team members"])
 
+function changeSelectState(elem) {
+  const boxes = document.querySelectorAll(".box")
+  boxes.forEach(e => {
+    e.classList.remove("selected")
+  })
+  elem.classList.add("selected")
+}
+</script>
 
 <template>
-  <div id="mainBox">+</div>
+  <div  @click="(event) => changeSelectState(event.target)" class="box">+</div>
+  <div  @click="(event) => changeSelectState(event.target)" class="box">+</div>
+  <div  @click="(event) => changeSelectState(event.target)" class="box">+</div>
+  <div  @click="(event) => changeSelectState(event.target)" class="box">+</div>
+  <div  @click="(event) => changeSelectState(event.target)" class="box">+</div>
+  <div  @click="(event) => changeSelectState(event.target)" class="box">+</div>
 </template>
 
 <style>
-#mainBox {
+.box {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -16,7 +31,13 @@
   width: 170px;
 }
 
-#mainBox:hover {
+.selected {
+    background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(107, 124, 255, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.box:hover {
   cursor: pointer;
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(107, 124, 255, 0.45);

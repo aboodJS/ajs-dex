@@ -2,36 +2,31 @@
 import SideBar from "@/components/SideBar.vue";
 import TeamMemberBox from "@/components/TeamMemberBox.vue";
 
-function boxSelect(elem) {
-  elem.classList.add("selected")
-}
-
+console.log(JSON.parse(localStorage.getItem("pokedata")))
 </script>
 
 <template>
   <main>
     <SideBar></SideBar>
-    <div id="sign">
+    <div id="top">
       <h1>ajs-dex</h1>
       <p>Team Builder</p>
+      <section id="team-slots">
+        <TeamMemberBox ></TeamMemberBox>
+      </section>
     </div>
 
-    <section id="team-slots">
-      <TeamMemberBox></TeamMemberBox>
-      <TeamMemberBox></TeamMemberBox>
-      <TeamMemberBox></TeamMemberBox>
-      <TeamMemberBox></TeamMemberBox>
-      <TeamMemberBox></TeamMemberBox>
-      <TeamMemberBox></TeamMemberBox>
-    </section>
   </main>
 </template>
 
 <style>
-#sign {
+#top {
   justify-self: center;
   text-align: center;
   height: fit-content;
+  p {
+    margin-bottom: 3rem;
+  }
 }
 
 #team-slots {

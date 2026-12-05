@@ -17,6 +17,7 @@ const filteredSearch = computed(() => {
 async function getSpecies() {
   await dex.getPokemonSpeciesList().then(d => pokemon.value = d.results)
   console.log(pokemon.value[0].url)
+  localStorage.setItem("pokedata", JSON.stringify(pokemon.value))
 }
 
 onMounted(() => {
