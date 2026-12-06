@@ -2,6 +2,9 @@
 import SideBar from "@/components/SideBar.vue";
 import TeamMemberBox from "@/components/TeamMemberBox.vue";
 
+
+
+
 const mons = JSON.parse(localStorage.getItem("pokedata"));
 
 </script>
