@@ -1,12 +1,34 @@
 <script setup lang="ts">
 import SideBar from "@/components/SideBar.vue";
 import TeamMemberBox from "@/components/TeamMemberBox.vue";
+import { onMounted, ref } from "vue";
 
+const data = ref([]);
 
+const members = ref([
+  { name: "Staraptor" },
+  { name: "Rillaboom" },
+  { name: "Salamence" },
+  { name: "Absol" },
+  { name: "Bisharp" },
+]);
 
+async function getSpecies() {
+  const request = await fetch("https://pokeapi.co/api/v2/pokemon/");
 
-const mons = JSON.parse(localStorage.getItem("pokedata"));
+  if (request.ok) {
+    const json = await request.json();
 
+    data.value = json.results;
+
+    return 0;
+  }
+  return 1;
+}
+
+onMounted(async () => {
+  await getSpecies();
+});
 </script>
 
 <template>
@@ -16,12 +38,12 @@ const mons = JSON.parse(localStorage.getItem("pokedata"));
       <h1>ajs-dex</h1>
       <p>Team Builder</p>
       <section id="team-slots">
-        <TeamMemberBox ></TeamMemberBox>
+        <TeamMemberBox :team-members="members"></TeamMemberBox>
       </section>
     </div>
 
     <div id="pokemon-list">
-      <div v-for="pokemon in mons">{{ pokemon.name }}</div>
+      <div v-for="pokemon in data">{{ pokemon.name }}</div>
     </div>
   </main>
 </template>
@@ -37,7 +59,6 @@ const mons = JSON.parse(localStorage.getItem("pokedata"));
 }
 
 #team-slots {
-
   justify-self: center;
   align-self: flex-start;
   display: flex;
@@ -60,7 +81,7 @@ main {
 
 #pokemon-list {
   justify-self: flex-end;
-    background-color: linear-gradient(180deg, #1f1a1a 0%, #151212 100%);
+  background-color: linear-gradient(180deg, #1f1a1a 0%, #151212 100%);
   width: 40vw;
   height: 50vh;
   overflow-y: scroll;
