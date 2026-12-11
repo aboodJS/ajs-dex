@@ -5,13 +5,7 @@ import { onMounted, ref } from "vue";
 
 const data = ref([]);
 
-const members = ref([
-  { name: "Staraptor" },
-  { name: "Rillaboom" },
-  { name: "Salamence" },
-  { name: "Absol" },
-  { name: "Bisharp" },
-]);
+const members: Array = ref([]);
 
 async function getSpecies() {
   const request = await fetch("https://pokeapi.co/api/v2/pokemon/");
@@ -24,6 +18,12 @@ async function getSpecies() {
     return 0;
   }
   return 1;
+}
+
+function addPokemon(data: object) {
+  if (members.value.length < 6) {
+    members.value.push(data);
+  }
 }
 
 onMounted(async () => {
@@ -43,7 +43,13 @@ onMounted(async () => {
     </div>
 
     <div id="pokemon-list">
-      <div v-for="pokemon in data">{{ pokemon.name }}</div>
+      <div
+        :key="pokemon.name"
+        @click="() => addPokemon({ name: pokemon.name })"
+        v-for="pokemon in data"
+      >
+        {{ pokemon.name }}
+      </div>
     </div>
   </main>
 </template>
@@ -84,13 +90,20 @@ main {
   background-color: linear-gradient(180deg, #1f1a1a 0%, #151212 100%);
   width: 40vw;
   height: 50vh;
+  gap: 6px;
   overflow-y: scroll;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
 
 #pokemon-list > div {
+  display: grid;
+  justify-content: center;
+  align-content: center;
   height: 120px;
+  border-radius: 8px;
   width: 120px;
+  cursor: pointer;
+  border: 1px solid #f5f5f5;
 }
 </style>
