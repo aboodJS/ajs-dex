@@ -45,7 +45,7 @@ onMounted(async () => {
     <div id="pokemon-list">
       <div
         :key="pokemon.name"
-        @click="() => addPokemon({ name: pokemon.name })"
+        @click="() => addPokemon({ name: pokemon.name, url: pokemon.url })"
         v-for="pokemon in data"
       >
         {{ pokemon.name }}
